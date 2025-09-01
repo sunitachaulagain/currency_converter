@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Currency Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            margin-top: 20px;
+        }
+        label, input, select {
+            display: block;
+            margin-bottom: 15px;
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        p.error {
+            color: red;
+            font-weight: bold;
+        }
+        h2.result {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Currency Converter</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Amount:</label>
+        <input type="number" name="amount" step="100" placeholder="Enter amount" value="{{ request.POST.amount }}">
+
+        <label>From Currency:</label>
+        <select name="from">
+            <option value="USD" {% if request.POST.from == "USD" %}selected{% endif %}>USD</option>
+            <option value="EUR" {% if request.POST.from == "EUR" %}selected{% endif %}>EUR</option>
+            <option value="NPR" {% if request.POST.from == "NPR" %}selected{% endif %}>NPR</option>
+            <option value="INR" {% if request.POST.from == "INR" %}selected{% endif %}>INR</option>
+            <option value="GBP" {% if request.POST.from == "GBP" %}selected{% endif %}>GBP</option>
+            <option value="JPY" {% if request.POST.from == "JPY" %}selected{% endif %}>JPY</option>
+            <option value="AUD" {% if request.POST.from == "AUD" %}selected{% endif %}>AUD</option>
+        </select>
+
+        <label>To Currency:</label>
+        <select name="to">
+            <option value="USD" {% if request.POST.to == "USD" %}selected{% endif %}>USD</option>
+            <option value="EUR" {% if request.POST.to == "EUR" %}selected{% endif %}>EUR</option>
+            <option value="NPR" {% if request.POST.to == "NPR" %}selected{% endif %}>NPR</option>
+            <option value="INR" {% if request.POST.to == "INR" %}selected{% endif %}>INR</option>
+            <option value="GBP" {% if request.POST.to == "GBP" %}selected{% endif %}>GBP</option>
+            <option value="JPY" {% if request.POST.to == "JPY" %}selected{% endif %}>JPY</option>
+            <option value="AUD" {% if request.POST.to == "AUD" %}selected{% endif %}>AUD</option>
+        </select>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <h2 class="result">Converted Amount: {{ result }}</h2>
+    {% endif %}
+
+</body>
+</html>
